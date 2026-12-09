@@ -212,18 +212,27 @@ return {
         --    https://github.com/pmizio/typescript-tools.nvim
         --
         -- But for many setups, the LSP (`ts_ls`) will work just fine
-        vtsls = {},
-
+        -- vtsls = {},
+        tsc = {
+          cmd = { 'tsc', '--lsp', '--stdio' },
+          filetypes = { 'typescript', 'typescriptreact', 'javascript', 'javascriptreact' },
+          root_markers = { 'tsconfig.json', 'jsconfig.json', 'package.json', '.git' },
+        },
         lua_ls = {},
         basedpyright = {},
+        oxlint = {},
+        oxfmt = {},
       }
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
         'vtsls',
+        'tsc',
         'stylua', -- Used to format Lua code
-        'eslint_d',
-        'prettierd',
+        -- 'eslint_d',
+        -- 'prettierd',
         'basedpyright',
+        'oxlint',
+        'oxfmt',
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 

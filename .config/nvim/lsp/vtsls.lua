@@ -20,15 +20,7 @@ return {
       },
     },
     vtsls = {
-      tsserver = {
-        globalPlugins = {
-          {
-            name = '@styled/typescript-styled-plugin',
-            location = '/Users/jimchien/.asdf/installs/nodejs/22.14.0/.npm/lib',
-            enableForWorkspaceTypeScriptVersions = true,
-          },
-        },
-      },
+      tsserver = {},
       -- Automatically use workspace version of TypeScript lib on startup.
       autoUseWorkspaceTsdk = true,
       enableMoveToFileCodeAction = true,
