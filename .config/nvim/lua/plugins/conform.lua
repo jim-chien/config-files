@@ -34,10 +34,24 @@ return {
         -- python = { "isort", "black" },
         --
         -- You can use 'stop_after_first' to run the first available formatter from the list
-        javascript = { 'prettierd', 'prettier', stop_after_first = true },
-        typescript = { 'prettierd', 'prettier', stop_after_first = true },
-        javascriptreact = { 'prettierd', 'prettier', stop_after_first = true },
-        typescriptreact = { 'prettierd', 'prettier', stop_after_first = true },
+        -- oxfmt only runs when the project has an oxfmt config (see formatters.oxfmt);
+        -- otherwise conform falls through to prettier.
+        javascript = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
+        typescript = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
+        javascriptreact = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
+        typescriptreact = { 'oxfmt', 'prettierd', 'prettier', stop_after_first = true },
+      },
+      formatters = {
+        oxfmt = {
+          -- oxfmt resolves its config from the process cwd (walking upward), not from
+          -- --stdin-filepath, so run it from the directory holding the project config.
+          -- The project's node_modules/.bin/oxfmt is preferred over Mason's (conform default).
+          cwd = function(self, ctx)
+            return require('conform.util').root_file { '.oxfmtrc.json', '.oxfmtrc.jsonc', 'oxfmt.config.ts' }(self, ctx)
+          end,
+          -- Without a project config, skip oxfmt so prettier handles the file.
+          require_cwd = true,
+        },
       },
     },
   },
